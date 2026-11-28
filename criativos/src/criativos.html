@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Criativos ELETROPRO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: oklch(14% .005 90);
+    --card: oklch(19% .006 90);
+    --border: oklch(28% .008 90);
+    --fg: oklch(98% .005 90);
+    --muted: oklch(72% .015 90);
+    --gold: oklch(83% .17 88);
+    --gold-ink: oklch(15% .01 90);
+    --gold-grad: linear-gradient(135deg, oklch(86% .17 92), oklch(72% .16 78));
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#000}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--fg)}
+  .ad{position:relative;overflow:hidden;width:540px;height:960px;background:var(--bg);
+      display:flex;flex-direction:column;align-items:center;text-align:center}
+  .ad.feed{height:675px}
+  .glow{position:absolute;inset:0;pointer-events:none;
+      background:radial-gradient(75% 45% at 50% 42%, oklch(83% .17 88 / .22), transparent 70%)}
+  .glow.top{background:radial-gradient(80% 40% at 50% 0%, oklch(83% .17 88 / .22), transparent 70%)}
+  .inner{position:relative;z-index:1;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;
+      padding:118px 34px 178px}           /* área segura stories/reels */
+  .feed .inner{padding:34px 30px 30px}
+  .brand{display:inline-flex;align-items:center;gap:7px;font-weight:900;font-size:13px;letter-spacing:.06em}
+  .brand i{display:grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--gold);color:var(--gold-ink)}
+  .brand i svg{width:13px;height:13px}
+  .brand b{color:var(--gold)}
+  .kicker{margin-top:14px;font-size:11.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .kicker b{color:var(--gold)}
+  h1{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;line-height:.92;letter-spacing:-.005em;margin-top:10px}
+  h1 .g{color:var(--gold)}
+  .xl{font-size:62px}.l{font-size:54px}.m{font-size:46px}
+  .sub{margin-top:10px;font-size:15px;line-height:1.4;color:var(--muted);max-width:420px}
+  .sub b{color:var(--fg)}
+  .mock{width:100%;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;margin:6px 0}
+  .mock img{max-height:100%;max-width:92%;border-radius:22px;box-shadow:0 30px 70px -20px oklch(83% .17 88 / .45)}
+  .price{display:flex;align-items:baseline;justify-content:center;gap:10px}
+  .price .de{font-size:15px;color:var(--muted)} .price .de s{font-size:18px}
+  .price .por{font-family:'Barlow Condensed';font-weight:900;font-size:58px;color:var(--gold);line-height:1}
+  .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:10px}
+  .chip{border:1px solid var(--border);background:var(--card);border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700}
+  .chip b{color:var(--gold)}
+  .cta{margin-top:14px;width:100%;max-width:420px;border-radius:16px;background:var(--gold);color:var(--gold-ink);
+       font-weight:900;font-size:17px;letter-spacing:.03em;text-transform:uppercase;padding:16px 10px;
+       box-shadow:0 20px 45px -15px oklch(83% .17 88 / .6)}
+  .note{margin-top:8px;font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:6px;justify-content:center}
+  .note svg{width:13px;height:13px;color:var(--gold)}
+  /* grade de módulos */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;width:100%;margin:16px 0 6px}
+  .mod{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--border);aspect-ratio:3/3.6;background:var(--card)}
+  .mod img{width:100%;height:100%;object-fit:cover;display:block}
+  .mod span{position:absolute;inset:auto 0 0 0;padding:22px 6px 8px;font-family:'Barlow Condensed';font-weight:800;
+       font-size:15px;line-height:1;text-transform:uppercase;background:linear-gradient(transparent, oklch(0% 0 0 / .85))}
+  .mod em{position:absolute;top:6px;left:6px;font-style:normal;font-size:9px;font-weight:900;letter-spacing:.1em;
+       background:var(--gold);color:var(--gold-ink);border-radius:999px;padding:2px 6px}
+  /* checklist */
+  .list{width:100%;max-width:440px;display:flex;flex-direction:column;gap:8px;margin:16px 0 4px;text-align:left}
+  .li{display:flex;align-items:center;gap:11px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:11px 13px;font-weight:700;font-size:15px}
+  .li svg{flex:none;width:20px;height:20px;color:var(--gold)}
+  /* bônus */
+  .bonus{width:100%;display:flex;flex-direction:column;gap:7px;margin:14px 0 6px}
+  .b{display:flex;align-items:center;gap:11px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:7px;text-align:left}
+  .b img{width:46px;height:46px;border-radius:10px;object-fit:cover;border:1px solid oklch(83% .17 88 / .35)}
+  .b p{flex:1;font-family:'Barlow Condensed';font-weight:800;font-size:17px;text-transform:uppercase;line-height:1.05}
+  .b small{display:block;font-family:Inter;font-weight:500;font-size:11px;text-transform:none;color:var(--muted)}
+  .tag{font-size:10px;font-weight:900;letter-spacing:.08em;color:var(--gold);border:1px solid oklch(83% .17 88 / .45);background:oklch(83% .17 88 / .1);border-radius:999px;padding:3px 8px;margin-right:4px}
+  .pill{display:inline-flex;align-items:center;gap:6px;margin-top:14px;background:var(--gold);color:var(--gold-ink);border-radius:999px;padding:6px 13px;font-size:11.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+  .stats{display:flex;gap:8px;width:100%;max-width:440px;margin-top:10px}
+  .stat{flex:1;border:1px solid oklch(83% .17 88 / .35);background:var(--card);border-radius:14px;padding:8px 4px}
+  .stat b{display:block;font-family:'Barlow Condensed';font-weight:900;font-size:30px;color:var(--gold);line-height:1}
+  .stat span{font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--muted)}
+
+  .casa .list{gap:6px;margin-top:12px}.casa .li{padding:8px 12px;font-size:14px}
+  .casa .mock{min-height:230px}
+  .xl + .mock{margin-top:14px}
+  .feed .casa .mock{min-height:120px}
+  /* ajustes formato feed (4:5) */
+  .feed .xl{font-size:50px}.feed .l{font-size:44px}.feed .m{font-size:38px}
+  .feed .price .por{font-size:46px}
+  .feed .cta{padding:13px 10px;font-size:15px;margin-top:10px}
+  .feed .grid{margin:10px 0 4px;gap:7px}.feed .mod{aspect-ratio:3/2.6}
+  .feed .list{gap:6px;margin:10px 0 2px}.feed .li{padding:8px 12px;font-size:14px}
+  .feed .bonus{gap:5px;margin:10px 0 4px}.feed .b{padding:5px}.feed .b img{width:36px;height:36px}.feed .b p{font-size:15px}
+  .feed .sub{font-size:13.5px;margin-top:6px}
+  .feed .stats{margin-top:6px}.feed .stat b{font-size:24px}
+</style>
+</head>
+<body>
+<template id="bolt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg></template>
+<div id="root"></div>
+<script>
+const A='../../assets/';
+const BOLT=document.getElementById('bolt').innerHTML;
+const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>';
+const SHIELD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>';
+const brand=`<div class="brand"><i>${BOLT}</i><span>ELETRO<b>PRO</b></span></div>`;
+const price=`<div class="price"><span class="de">De <s>R$ 97</s> por</span><span class="por">R$ 27,00</span></div>`;
+const cta=(t='Quero acessar agora')=>`<div class="cta">${t}</div><div class="note">${SHIELD}Pagamento único · Acesso imediato</div>`;
+
+const ADS={
+  preco:()=>`<div class="glow"></div><div class="inner">
+    ${brand}
+    <h1 class="xl">361 videoaulas<br>de elétrica<br><span class="g">por R$ 27</span></h1>
+    <div class="mock"><img src="${A}eletropro-mockup-Byefm0Mn.webp"></div>
+    <div class="stats"><div class="stat"><b>14</b><span>MÓDULOS</span></div><div class="stat"><b>361</b><span>VIDEOAULAS</span></div><div class="stat"><b>10</b><span>PDFS</span></div></div>
+    ${cta()}
+  </div>`,
+  zero:()=>`<div class="glow top"></div><div class="inner">
+    ${brand}
+    <div class="kicker">Nunca mexeu com elétrica?</div>
+    <h1 class="l">Aprenda elétrica<br>residencial <span class="g">do zero</span></h1>
+    <p class="sub">Passo a passo em vídeo, com linguagem simples, <b>direto no seu celular</b>.</p>
+    <div class="grid">
+      ${[['mod1-fundamentos-DxNLs3xN','Fundamentos'],['mod2-fios-DsQ2-j-R','Fios e cabos'],['mod3-quadro-D6HxIkDI','Quadro de distribuição'],['mod4-diagramas-CS_be9V_','Diagramas'],['../criativos/src/mod5-instalacoes','Instalações'],['mod6-normas-zXga8TEm','Normas e segurança']]
+        .map(([f,t],i)=>`<div class="mod"><img src="${A}${f}.webp"><em>MÓD ${i+1}</em><span>${t}</span></div>`).join('')}
+    </div>
+    ${price}
+    ${cta('Começar do zero agora')}
+  </div>`,
+  casa:()=>`<div class="glow"></div><div class="inner casa">
+    ${brand}
+    <div class="kicker">Tomada · Interruptor · <b>Disjuntor</b></div>
+    <h1 class="m">Aprenda a fazer a<br>elétrica da sua casa<br><span class="g">do jeito certo</span></h1>
+    <div class="list">
+      ${['Ligar tomadas e interruptores','Escolher fio e disjuntor certos','Montar o quadro de distribuição','Trabalhar com segurança (NR-10)']
+        .map(t=>`<div class="li">${CHECK}${t}</div>`).join('')}
+    </div>
+    <div class="mock"><img src="${A}eletropro-mockup-Byefm0Mn.webp"></div>
+    ${price}
+    ${cta()}
+  </div>`,
+  bonus:()=>`<div class="glow top"></div><div class="inner">
+    ${brand}
+    <div class="pill">Oferta por tempo limitado</div>
+    <h1 class="l" style="margin-top:12px">Comprando hoje<br>você leva <span class="g">5 bônus</span></h1>
+    <div class="bonus">
+      ${[['bonus-checklist-Dt2bHGQ4','Checklist de segurança elétrica'],['bonus-ferramentas-D_KybBBP','Guia de ferramentas básicas'],['bonus-mapa-rKVuu5zi','Mapa de estudos'],['mod3-quadro-D6HxIkDI','Tabela de bitolas e disjuntores'],['../criativos/src/mod5-instalacoes','Planilha de orçamento elétrico']]
+        .map(([f,t])=>`<div class="b"><img src="${A}${f}.webp"><p>${t}<small>Valor R$ 97</small></p><span class="tag">GRÁTIS</span></div>`).join('')}
+    </div>
+    <p class="sub">Curso completo com <b>361 videoaulas + 10 PDFs</b> e mais de <b style="color:var(--gold)">R$ 485 em bônus</b></p>
+    <div style="margin-top:8px">${price}</div>
+    ${cta('Quero o curso + bônus')}
+  </div>`
+};
+const q=new URLSearchParams(location.search);
+const ad=q.get('ad')||'preco', fmt=q.get('fmt')||'story';
+document.getElementById('root').innerHTML=`<div class="ad ${fmt}">${ADS[ad]()}</div>`;
+</script>
+</body>
+</html>
